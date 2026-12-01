@@ -95,7 +95,7 @@ export const signout = async (req, res) => {
   try {
     const refreshToken = req.cookies.refreshToken;
     if (refreshToken) {
-      const decoded = jwt.verify(refreshToken, ENV.REFRESH_TOKEN);
+      const decoded = jwt.verify(refreshToken, ENV.REFRESH_TOKEN_SECRET);
       await redis.del(`refresh_token: ${decoded.userId}`);
     }
     res.clearCookie("accessToken");
