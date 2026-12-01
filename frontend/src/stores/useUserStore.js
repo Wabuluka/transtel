@@ -43,7 +43,7 @@ export const useUserStore = create((set) => ({
     try {
       const res = await axios.get("/auth/profile");
       set({ user: res.data, checkingAuth: false });
-    } catch (error) {
+    } catch {
       // toast.error(error?.response?.data?.message || "An error occurred");
       set({ checkingAuth: false, user: null });
     }

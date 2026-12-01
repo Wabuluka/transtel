@@ -3,7 +3,6 @@ import toast from "react-hot-toast";
 import axios from "../lib/axios";
 import LoadingSpinner from "./LoadingSpinner";
 import ProductCard from "./ProductCard";
-import { useProductStore } from "../stores/useProductStore";
 
 function PeopleAlsoBought() {
   // const { fetchRecommendations, loading, recommendations } = useProductStore();
