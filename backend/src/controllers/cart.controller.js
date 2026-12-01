@@ -19,7 +19,7 @@ export const getCartProducts = async (req, res) => {
       .json({ message: "Internal Server Error", error: error.message });
   }
 };
-export const addToCart = async () => {
+export const addToCart = async (req, res) => {
   try {
     const { productId } = req.body;
     const user = req.user;
@@ -39,14 +39,14 @@ export const addToCart = async () => {
   }
 };
 
-export const removeAllFromCart = async () => {
+export const removeAllFromCart = async (req, res) => {
   try {
     const { productId } = req.body;
     const user = req.user;
     if (!productId) {
       user.cartItems = [];
     } else {
-      user.cartItems = users.cartItems.filter((item) => item.id !== productId);
+      user.cartItems = user.cartItems.filter((item) => item.id !== productId);
     }
     await user.save();
     res.json(user.cartItems);
@@ -58,7 +58,7 @@ export const removeAllFromCart = async () => {
   }
 };
 
-export const updateQuantity = async () => {
+export const updateQuantity = async (req, res) => {
   try {
     const { id: productId } = req.params;
     const { quantity } = req.body;

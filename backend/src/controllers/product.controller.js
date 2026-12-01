@@ -93,11 +93,11 @@ export const deleteProduct = async (req, res) => {
   }
 };
 
-export const getRecommendedProducts = async () => {
+export const getRecommendedProducts = async (req, res) => {
   try {
     const products = await Product.aggregate([
       {
-        $sample: { size: 3 },
+        $sample: { size: 2 },
       },
       {
         $project: {
@@ -109,18 +109,18 @@ export const getRecommendedProducts = async () => {
         },
       },
     ]);
+
+    res.json(products);
   } catch (error) {
     logger.error(
       "Error in getRecommendedProducts controller: ",
       error?.message
     );
-    res
-      .status(500)
-      .json({ message: "Internal Server Error", error: error.message });
+    res.status(500).json({ message: "Server error", error: error.message });
   }
 };
 
-export const getProductsByCategory = async () => {
+export const getProductsByCategory = async (req, res) => {
   const { category } = req.params;
   try {
     const products = await Product.find({ category });
