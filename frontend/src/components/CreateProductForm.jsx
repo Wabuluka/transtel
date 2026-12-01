@@ -26,18 +26,14 @@ const CreateProductForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      await createProduct(newProduct);
-      setNewProduct({
-        name: "",
-        description: "",
-        price: "",
-        category: "",
-        image: "",
-      });
-    } catch {
-      console.log("error creating a product");
-    }
+    await createProduct(newProduct); // the store shows a toast on failure
+    setNewProduct({
+      name: "",
+      description: "",
+      price: "",
+      category: "",
+      image: "",
+    });
   };
 
   const handleImageChange = (e) => {

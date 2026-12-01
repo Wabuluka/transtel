@@ -53,7 +53,6 @@ export const useUserStore = create((set) => ({
       await axios.post("/auth/signout");
       set({ user: null });
     } catch (error) {
-      console.log(error);
       toast.error(error.response?.message || "An error occurred during logout");
     }
   },

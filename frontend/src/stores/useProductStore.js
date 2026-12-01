@@ -75,7 +75,6 @@ export const useProductStore = create((set) => ({
   fetchRecommendations: async () => {
     set({ loading: true });
     try {
-      console.log("here");
       const response = await axios.get(`/products/recommendations`);
       set({ recommendations: response.data, loading: false });
     } catch (error) {

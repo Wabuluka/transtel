@@ -19,7 +19,9 @@ function PurchaseSuccessPage() {
         });
         clearCart();
       } catch (error) {
-        console.log(error);
+        setError(
+          error.response?.data?.message || "Could not confirm your purchase."
+        );
       } finally {
         setIsProcessing(false);
       }

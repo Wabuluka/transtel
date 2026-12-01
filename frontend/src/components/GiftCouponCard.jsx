@@ -4,14 +4,17 @@ import { useCartStore } from "../stores/useCartStore";
 
 function GiftCouponCard() {
   const [userInputCode, setUserInputCode] = useState("");
-  const { coupon, isCouponApplied } = useCartStore();
+  const { coupon, isCouponApplied, applyCoupon, removeCoupon } =
+    useCartStore();
 
   const handleApplyCoupon = () => {
-    console.log(userInputCode);
+    if (!userInputCode) return;
+    applyCoupon(userInputCode);
   };
 
   const handleRemoveCoupon = () => {
-    console.log("remove coupon");
+    removeCoupon();
+    setUserInputCode("");
   };
   return (
     <motion.div
